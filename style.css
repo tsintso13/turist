@@ -1,0 +1,840 @@
+/* Premium theme with full-screen background image */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  --card-bg: rgba(255, 255, 255, 0.12);
+  --card-blur: 14px;
+  --primary: #e8a838;
+  --accent: #2d5a27;
+  --text-light: #f8f8f8;
+  --text-muted: rgba(255, 255, 255, 0.85);
+  --overlay: rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  color: var(--text-light);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: #1a1a2e;
+}
+
+.bg-image {
+  position: fixed;
+  inset: 0;
+  background: url('assets/background.png') center center / cover no-repeat;
+  z-index: -2;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: -1;
+}
+
+/* Top bar */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.top-bar .logo {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+.top-bar .logo:hover {
+  color: var(--primary);
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav-link {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-link-active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem;
+}
+
+header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+/* ყველა select — ენა, მანქანა და სხვა dropdown */
+.language-selector,
+.form-select,
+select {
+  margin-top: 0.75rem;
+  background: #f0b840;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--text-light);
+  padding: 0.5rem 2.25rem 0.5rem 1rem;
+  border-radius: 8px;
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  cursor: pointer;
+  font-size: 1rem;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23f8f8f8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.language-selector:hover,
+.form-select:hover,
+select:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background-color: rgba(52, 52, 78, 0.98);
+}
+
+.language-selector:focus,
+.form-select:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(232, 168, 56, 0.25);
+}
+
+/* dropdown-ის ღია სიის option-ები — მუქი ფონი, ღია ტექსტი */
+select option {
+  background: #2a2a4e;
+  color: var(--text-light);
+}
+
+.top-bar .language-selector {
+  margin-top: 0;
+}
+
+.cards {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 800px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  min-width: 0; /* responsive overflow-ის თავიდან ასაცილებლად */
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 1.75rem;
+  text-align: center;
+  color: var(--text-light);
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+  background: rgba(232, 168, 56, 0.35);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+.card-selected {
+  background: rgba(232, 168, 56, 0.4);
+  border: 2px solid var(--primary);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.card h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Vehicle selection cards (dashboard) */
+.tours-section {
+  margin-bottom: 0.5rem;
+}
+
+.vehicle-section {
+  width: 100%;
+  max-width: 900px;
+  margin-top: 2rem;
+}
+
+/* ვეჰიკლები — ერთი ხაზი ერთი ბარათი, სიგრზეზე (ჰორიზონტალური ბარათი) */
+.vehicle-section .cards {
+  grid-template-columns: 1fr;
+  max-width: 100%;
+}
+
+.section-heading {
+  font-size: 1.5rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+  color: var(--text-light);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+}
+
+.card-vehicle {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.card-vehicle .card-image-wrap {
+  width: 120px;
+  min-width: 120px;
+  min-height: 90px;
+  margin-bottom: 0;
+  margin-right: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-image-wrap {
+  width: 100%;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.card-vehicle-img {
+  max-width: 100%;
+  max-height: 100px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.card-vehicle .card-image-wrap .card-vehicle-img {
+  max-height: 90px;
+}
+
+.card-vehicle h2 {
+  margin-bottom: 0.4rem;
+}
+
+.card-vehicle p {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+/* Form card (registration / login) */
+.form-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 2rem;
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+}
+
+.form-row {
+  margin-bottom: 1.25rem;
+}
+
+.form-row label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.form-card input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-card input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.form-card input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(232, 168, 56, 0.3);
+}
+
+.form-card input.invalid {
+  border-color: #e74c3c;
+  background: rgba(231, 76, 60, 0.1);
+}
+
+.field-hint {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.field-error {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: #e74c3c;
+  min-height: 1.2em;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  margin-top: 0.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #1a1a1a;
+}
+
+.btn-primary:hover {
+  background: #f0b840;
+}
+
+.btn-primary:active {
+  transform: scale(0.99);
+}
+
+/* ჯავშნის ღილაკი გვერდის ბოლოში */
+.reservation-actions {
+  width: 100%;
+  max-width: 900px;
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-reservation {
+  width: auto;
+  min-width: 200px;
+  padding: 1rem 2rem;
+  font-size: 1.15rem;
+  background: var(--primary);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 4px 16px rgba(232, 168, 56, 0.4);
+}
+
+.btn-reservation:hover {
+  background: #f0b840;
+  transform: translateY(-2px);
+}
+
+.btn-reservation:active {
+  transform: scale(0.98);
+}
+
+/* მოდალი */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal.view-hidden {
+  display: none !important;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.modal-title {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-light);
+  font-size: 1.5rem;
+  line-height: 1;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.reservation-form .form-row {
+  margin-bottom: 1.25rem;
+}
+
+.reservation-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.tour-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  padding: 0.65rem 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.radio-option:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.radio-option input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary);
+}
+
+.reservation-form .form-select,
+.reservation-form .form-input {
+  width: 100%;
+  margin-top: 0;
+}
+
+.reservation-form .form-input {
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: var(--text-light);
+  font-size: 1rem;
+}
+
+.reservation-form .form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(232, 168, 56, 0.25);
+}
+
+.reservation-form .btn-primary {
+  margin-top: 1rem;
+}
+
+/* ალერტის მსგავსი ფანჯარა (დაიჯავშნა / ვერ დაიჯავშნა) */
+.reservation-alert-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.reservation-alert-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+.reservation-alert-box {
+  position: relative;
+  min-width: 220px;
+  max-width: 90vw;
+  padding: 1.25rem 1.75rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  font-weight: 500;
+  font-size: 1.1rem;
+  text-align: center;
+}
+.reservation-alert-box--success {
+  background: #1a1a2e;
+  border: 1px solid #22c55e;
+  color: #22c55e;
+}
+.reservation-alert-box--error {
+  background: #1a1a2e;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+}
+
+/* ტელეფონი და პატარა ეკრანი — responsive */
+@media (max-width: 600px) {
+  .top-bar {
+    padding: 0.6rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .top-bar .logo {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .top-bar-right {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+  }
+
+  .nav-link {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .top-bar .language-selector {
+    padding: 0.4rem 1.75rem 0.4rem 0.75rem;
+    font-size: 0.9rem;
+    min-height: 2.25rem;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+
+  header {
+    margin-bottom: 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+
+  .cards {
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  .card h2 {
+    font-size: 1.2rem;
+  }
+
+  .card p {
+    font-size: 0.85rem;
+  }
+
+  .section-heading {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .vehicle-section {
+    margin-top: 1.5rem;
+  }
+
+  .card-image-wrap {
+    min-height: 100px;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-vehicle .card-image-wrap {
+    width: 100px;
+    min-width: 100px;
+    min-height: 70px;
+  }
+
+  .card-vehicle .card-image-wrap .card-vehicle-img {
+    max-height: 70px;
+  }
+
+  .card-vehicle-img {
+    max-height: 120px;
+  }
+
+  .form-card {
+    padding: 1.25rem;
+  }
+
+  .form-row {
+    margin-bottom: 1rem;
+  }
+
+  .form-card input,
+  .reservation-form .form-input {
+    padding: 0.75rem 1rem;
+    font-size: 16px; /* უკეთესი zoom-ის თავიდან ასაცილებლად iOS-ზე */
+  }
+
+  .reservation-actions {
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .btn-reservation {
+    width: 100%;
+    min-width: unset;
+    padding: 0.9rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  .modal {
+    padding: 0.75rem;
+    align-items: flex-end;
+  }
+
+  .modal-content {
+    max-width: 100%;
+    padding: 1.5rem;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .modal-title {
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .modal-close {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 32px;
+    height: 32px;
+    font-size: 1.35rem;
+  }
+
+  .reservation-form .form-row {
+    margin-bottom: 1rem;
+  }
+
+  .radio-option {
+    padding: 0.75rem 1rem;
+  }
+
+  .reservation-alert-box {
+    margin: 1rem;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  .site-footer {
+    margin-top: 2rem;
+    padding: 1.25rem 1rem;
+  }
+
+  .footer-inner {
+    padding: 0;
+  }
+
+  .footer-contact h3,
+  .footer-how-price h3 {
+    font-size: 0.95rem;
+  }
+
+  .footer-contact p,
+  .footer-how-price p {
+    font-size: 0.85rem;
+  }
+
+  .footer-copy {
+    padding-top: 0.75rem;
+  }
+
+  .footer-copy p {
+    font-size: 0.8rem;
+  }
+}
+
+/* ძალიან პატარა ტელეფონები */
+@media (max-width: 380px) {
+  .top-bar {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .top-bar .logo {
+    font-size: 1rem;
+  }
+
+  .nav-link {
+    font-size: 0.8rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .form-card {
+    padding: 1rem;
+  }
+
+  .btn-reservation,
+  .btn {
+    padding: 0.7rem 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.footer-contact,
+.footer-how-price {
+  margin-bottom: 1.5rem;
+}
+
+.footer-contact h3,
+.footer-how-price h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+
+.footer-contact p,
+.footer-how-price p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.footer-contact a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  text-decoration: underline;
+}
+
+.footer-copy {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-copy p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  opacity: 0.8;
+}

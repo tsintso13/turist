@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Tourist Services</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <nav class="top-bar">
+        <a href="index.html" class="logo" id="nav-title">Tourist Services</a>
+        <div class="top-bar-right">
+            <a href="register.html" class="nav-link" id="nav-register">Registration</a>
+            <a href="login.html" class="nav-link nav-link-active" id="nav-login">Login</a>
+            <select id="lang-select" class="language-selector" aria-label="Language selector">
+                <option value="en">English</option>
+                <option value="ka">ქართული</option>
+            </select>
+        </div>
+    </nav>
+    <div class="bg-image" role="img" aria-hidden="true"></div>
+    <div class="overlay"></div>
+    <main class="content">
+        <header>
+            <h1 id="login-heading">Login</h1>
+            <p class="page-desc" id="login-desc">Enter your personal number and password.</p>
+        </header>
+        <form class="form-card" id="login-form" novalidate>
+            <div class="form-row" id="login-form-error-row" style="display: none;">
+                <span class="field-error form-error" id="login-form-error" aria-live="polite"></span>
+            </div>
+            <div class="form-row">
+                <label for="login-personal" id="label-login-personal">Personal number (ID)</label>
+                <input type="text" id="login-personal" name="personal_id" required autocomplete="username" placeholder="XXXXXXXXXXX" maxlength="11" inputmode="numeric" />
+                <span class="field-hint" id="hint-login-personal">11 digits</span>
+                <span class="field-error" id="error-login-personal" aria-live="polite"></span>
+            </div>
+            <div class="form-row">
+                <label for="login-password" id="label-login-password">Password</label>
+                <input type="password" id="login-password" name="password" required autocomplete="current-password" />
+                <span class="field-error" id="error-login-password" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btn-login">Login</button>
+        </form>
+    </main>
+    <script src="script.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

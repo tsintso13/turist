@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Tourist Services</title>
+    <script>
+      (function () {
+        try {
+          if (!localStorage.getItem('tourist_current_user')) {
+            window.location.replace('login.html');
+            return;
+          }
+        } catch (e) {}
+        window.location.replace('index.html');
+      })();
+    </script>
+</head>
+<body>
+    <p>Redirecting...</p>
+</body>
+</html>

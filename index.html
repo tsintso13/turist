@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tourist Services</title>
+    <base href="./" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style>
+      /* Fallback so content is always visible */
+      body { background: #1a1a2e; color: #f8f8f8; font-family: sans-serif; margin: 0; min-height: 100vh; }
+      .content { padding: 2rem; max-width: 900px; margin: 0 auto; }
+      .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+      .card { background: rgba(255,255,255,0.12); border-radius: 14px; padding: 1.75rem; border: 1px solid rgba(255,255,255,0.2); }
+      .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 2rem; background: rgba(0,0,0,0.5); }
+      .top-bar a { color: #f8f8f8; text-decoration: none; }
+      h1 { margin-bottom: 0.5rem; }
+      .card h2 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+      .card p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+      .view-hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <nav class="top-bar">
+        <a href="index.html" class="logo" id="nav-title">Tourist Services</a>
+        <div class="top-bar-right">
+            <span id="nav-guest">
+                <a href="register.html" class="nav-link" id="nav-register">Registration</a>
+                <a href="login.html" class="nav-link" id="nav-login">Login</a>
+            </span>
+            <span id="nav-auth" class="view-hidden">
+                <a href="index.html" class="nav-link nav-link-active" id="nav-dashboard">Dashboard</a>
+                <a href="#" class="nav-link" id="nav-logout">Logout</a>
+            </span>
+            <select id="lang-select" class="language-selector" aria-label="Language selector">
+                <option value="en">English</option>
+                <option value="ka">ქართული</option>
+            </select>
+        </div>
+    </nav>
+    <div class="bg-image" role="img" aria-hidden="true"></div>
+    <div class="overlay"></div>
+    <main class="content">
+        <!-- ტურები ყოველთვის ზევით -->
+        <header>
+            <h1 id="title">Tourist Services</h1>
+        </header>
+        <section class="cards tours-section">
+            <div class="card" data-key="airport">
+                <h2 id="airport-title">Airport Pickup</h2>
+                <p id="airport-desc">We will meet you at the airport and take you to your destination.</p>
+            </div>
+            <div class="card" data-key="batumi">
+                <h2 id="batumi-title">Batumi Tour</h2>
+                <p id="batumi-desc">Explore the Black Sea coast, modern architecture and vibrant nightlife.</p>
+            </div>
+            <div class="card" data-key="georgia">
+                <h2 id="georgia-title">Georgia Tour</h2>
+                <p id="georgia-desc">Discover historic sites, mountain villages and delicious cuisine.</p>
+            </div>
+        </section>
+        <!-- დეშბორდი + მანქანები — ყოველთვის ჩანს -->
+        <div id="dashboard-view">
+ 
+            <section class="vehicle-section">
+                <h2 id="vehicle-section-title" class="section-heading">Choose vehicle</h2>
+                <div class="cards">
+                    <div class="card card-vehicle" data-vehicle="jeep">
+                        <div class="card-image-wrap">
+                            <img src="assets/jeep-wrangler.png" alt="ბათუმი 50$" class="card-vehicle-img" />
+                        </div>
+                        <p id="vehicle-jeep-desc">Off-road SUV for small groups and adventure tours.</p>
+                    </div>
+                    <div class="card card-vehicle" data-vehicle="van">
+                        <div class="card-image-wrap">
+                            <img src="assets/mercedes-van.png" alt="თბილისი 120$" class="card-vehicle-img" />
+                        </div> 
+                        <p id="vehicle-van-desc">Comfortable van for group transfers and city tours.</p>
+                    </div>
+                    <div class="card card-vehicle" data-vehicle="bus">
+                        <div class="card-image-wrap">
+                            <img src="assets/isuzu-bus.png" alt="საქართველო 700$" class="card-vehicle-img" />
+                        </div>
+                        <p id="vehicle-bus-desc">Mini-bus for larger groups and long-distance tours.</p>
+                    </div>
+                    <div class="card card-vehicle" data-vehicle="camry">
+                        <div class="card-image-wrap">
+                            <img src="assets/Screen-Shot-2018-06-27-at-3.06.46-PM-removebg-preview.png" alt="ქუთაისი 80$" class="card-vehicle-img" />
+                        </div>
+                        <p id="vehicle-camry-desc">Comfortable sedan for city transfers and small groups.</p>
+                    </div>
+                    <div class="card card-vehicle" data-vehicle="vclass">
+                        <div class="card-image-wrap">
+                            <img src="assets/mercedes-v-class.png" alt="ყაზბეგი 200$" class="card-vehicle-img" />
+                        </div>
+                        <p id="vehicle-vclass-desc">Luxury van for comfortable group transfers and tours.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ჯავშნის ღილაკი გვერდის ბოლოში -->
+        <div class="reservation-actions">
+            <button type="button" class="btn btn-reservation" id="btn-reservation" aria-label="Reservation">
+                <span id="btn-reservation-text">ჯავშანი</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- ავტორიზაციის მოთხოვნის მოდალი -->
+    <div id="auth-required-modal" class="modal view-hidden" role="dialog" aria-labelledby="auth-required-title" aria-modal="true">
+        <div class="modal-backdrop" id="auth-required-backdrop"></div>
+        <div class="modal-content">
+            <h2 id="auth-required-title" class="modal-title">ავტორიზაცია</h2>
+            <p id="auth-required-message">გთხოვთ ჯერ გაიაროთ ავტორიზაცია.</p>
+            <a href="login.html" class="btn btn-primary" id="auth-required-login-link">ავტორიზაცია</a>
+            <button type="button" class="modal-close" id="auth-required-close" aria-label="Close">&times;</button>
+        </div>
+    </div>
+
+    <!-- ჯავშნის მოდალი: ტურის მიმართულება + მანქანა -->
+    <div id="reservation-modal" class="modal view-hidden" role="dialog" aria-labelledby="reservation-modal-title" aria-modal="true">
+        <div class="modal-backdrop" id="reservation-modal-backdrop"></div>
+        <div class="modal-content">
+            <h2 id="reservation-modal-title" class="modal-title">ჯავშნა</h2>
+            <form id="reservation-form" class="reservation-form" action="/send-reservation" method="POST">
+                <div class="form-row">
+                    <label id="label-tour-destination">სად გსურთ ტური?</label>
+                    <div class="tour-options" role="group" aria-labelledby="label-tour-destination">
+                        <label class="radio-option">
+                            <input type="radio" name="tour_destination" value="airport" id="tour-airport" checked />
+                            <span id="option-airport">აეროპორტში დახვედრა</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="tour_destination" value="georgia" id="tour-georgia" />
+                            <span id="option-georgia">საქართველო</span>
+                        </label>
+                            <label class="radio-option">
+                            <input type="radio" name="tour_destination" value="batumi" id="tour-batumi" />
+                            <span id="option-batumi">ბათუმი </span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label id="label-vehicle-modal">აირჩიეთ მანქანა</label>
+                    <select name="vehicle" id="reservation-vehicle" class="form-select" aria-labelledby="label-vehicle-modal">
+                        <option value="jeep" id="opt-vehicle-jeep">ბათუმი 50$</option>
+                        <option value="van" id="opt-vehicle-van">თბილისი 120$</option>
+                        <option value="bus" id="opt-vehicle-bus">საქართველო 700$</option>
+                        <option value="camry" id="opt-vehicle-camry">ქუთაისი 80$</option>
+                        <option value="vclass" id="opt-vehicle-vclass">ყაზბეგი 200$</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label id="label-reservation-date">თარიღი და წელი</label>
+                    <input type="date" name="reservation_date" id="reservation-date" class="form-input" aria-labelledby="label-reservation-date" required min="" />
+                </div>
+                <button type="submit" class="btn btn-primary" id="btn-reservation-submit">
+                    <span id="btn-reservation-submit-text">დაჯავშნა</span>
+                </button>
+            </form>
+            <button type="button" class="modal-close" id="reservation-modal-close" aria-label="Close">&times;</button>
+        </div>
+    </div>
+
+    <!-- ალერტის მსგავსი ფანჯარა: დაიჯავშნა / ვერ დაიჯავშნა -->
+    <div id="reservation-alert-popup" class="reservation-alert-popup view-hidden" role="alert" aria-live="assertive">
+        <div class="reservation-alert-backdrop"></div>
+        <div class="reservation-alert-box">
+            <p id="reservation-alert-message"></p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <section class="footer-contact">
+                <h3 id="footer-contact-title">Contact Us</h3>
+                <p><strong id="footer-phone-label">WhatsApp:</strong> <span id="footer-phone-value">+995 XXX XX XX XX</span></p>
+                <p><strong id="footer-email-label">Email:</strong> <a href="mailto:info@example.com">info@example.com</a></p>
+                <p><strong id="footer-address-label">Address:</strong> <span id="footer-address-value">Batumi, Georgia</span></p>
+            </section>
+            <section class="footer-how-price">
+                <h3 id="footer-how-price-title">How to check price</h3>
+                <p id="footer-how-price-text">Open reservation, choose the place where you want to pick up, choose your car — the current price is shown on the side.</p>
+            </section>
+            <div class="footer-copy">
+                <p id="footer-copy">© 2026 Company Name</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration - Tourist Services</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <nav class="top-bar">
+        <a href="index.html" class="logo" id="nav-title">Tourist Services</a>
+        <div class="top-bar-right">
+            <a href="register.html" class="nav-link nav-link-active" id="nav-register">Registration</a>
+            <a href="login.html" class="nav-link" id="nav-login">Login</a>
+            <select id="lang-select" class="language-selector" aria-label="Language selector">
+                <option value="en">English</option>
+                <option value="ka">ქართული</option>
+            </select>
+        </div>
+    </nav>
+    <div class="bg-image" role="img" aria-hidden="true"></div>
+    <div class="overlay"></div>
+    <main class="content">
+        <header>
+            <h1 id="register-heading">Registration</h1>
+            <p class="page-desc" id="register-desc">Fill in the form to create an account.</p>
+        </header>
+        <form class="form-card" id="register-form" novalidate>
+            <div class="form-row">
+                <label for="reg-phone" id="label-phone">Phone number</label>
+                <input type="tel" id="reg-phone" name="phone" required autocomplete="tel" placeholder="5XX XXX XXX" maxlength="9" inputmode="numeric" />
+                <span class="field-hint" id="hint-phone">9 digits, e.g. 555123456</span>
+                <span class="field-error" id="error-phone" aria-live="polite"></span>
+            </div>
+            <div class="form-row">
+                <label for="reg-personal" id="label-personal">Personal number (ID)</label>
+                <input type="text" id="reg-personal" name="personal_id" required autocomplete="off" placeholder="XXXXXXXXXXX" maxlength="11" inputmode="numeric" />
+                <span class="field-hint" id="hint-personal">11 digits</span>
+                <span class="field-error" id="error-personal" aria-live="polite"></span>
+            </div>
+            <div class="form-row">
+                <label for="reg-password" id="label-password">Password</label>
+                <input type="password" id="reg-password" name="password" required minlength="6" autocomplete="new-password" />
+                <span class="field-error" id="error-password" aria-live="polite"></span>
+            </div>
+            <div class="form-row">
+                <label for="reg-password2" id="label-password2">Repeat password</label>
+                <input type="password" id="reg-password2" name="password2" required autocomplete="new-password" />
+                <span class="field-error" id="error-password2" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btn-submit">Register</button>
+        </form>
+    </main>
+    <script src="script.js"></script>
+    <script src="register.js"></script>
+</body>
+</html>
