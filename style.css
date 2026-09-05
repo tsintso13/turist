@@ -184,6 +184,15 @@ select option {
   cursor: pointer;
 }
 
+.card-link {
+  text-decoration: none;
+  display: block;
+}
+
+.card-link:hover {
+  color: var(--text-light);
+}
+
 .card:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 28px rgba(0,0,0,0.35);
@@ -207,49 +216,352 @@ select option {
   color: var(--text-muted);
 }
 
+/* Logo icon (location pin) */
+.logo-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.logo-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238BC34A'%3E%3Cpath d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.nav-icon {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+.nav-icon-dashboard {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f8f8f8' stroke-width='2'%3E%3Crect x='3' y='3' width='7' height='7'/%3E%3Crect x='14' y='3' width='7' height='7'/%3E%3Crect x='14' y='14' width='7' height='7'/%3E%3Crect x='3' y='14' width='7' height='7'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.nav-icon-logout {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f8f8f8' stroke-width='2'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' y1='12' x2='9' y2='12'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* Main header subtitle */
+.main-header {
+  margin-bottom: 2rem;
+}
+.main-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Service cards: 3 in a row, like reference (rounded-xl, p-8, border-2) */
+.service-cards {
+  max-width: 56rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 0.5rem;
+  gap: 1.5rem;
+}
+.card-service {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  border-width: 2px;
+  border-style: solid;
+}
+.card-service-icon {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+.card-service-icon-airplane {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f8f8f8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M22 2L2 12h6l2-6 8 4-2 10 4-6 2-4'/%3E%3C/svg%3E") center 55% / 52% no-repeat, rgba(255, 255, 255, 0.2);
+}
+.card-service-icon-pin {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f8f8f8' stroke-width='2'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center / 55% no-repeat, rgba(255, 255, 255, 0.2);
+}
+.card-service-icon-mountain {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f8f8f8' stroke-width='2'%3E%3Cpath d='M8 3l4 8 5-5 5 15H2L8 3z'/%3E%3C/svg%3E") center 45% / 65% no-repeat, rgba(255, 255, 255, 0.2);
+}
+.card-service h2 {
+  margin-bottom: 0.35rem;
+}
+.card-service p {
+  margin: 0;
+}
+
 /* Vehicle selection cards (dashboard) */
 .tours-section {
   margin-bottom: 0.5rem;
 }
 
-.vehicle-section {
-  width: 100%;
-  max-width: 900px;
-  margin-top: 2rem;
+/* Tour detail pages (Batumi / Georgia) */
+.tour-page-back-link {
+  display: inline-block;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 1rem;
 }
 
-/* ვეჰიკლები — ერთი ხაზი ერთი ბარათი, სიგრზეზე (ჰორიზონტალური ბარათი) */
+.tour-page-back-link:hover {
+  color: var(--text-light);
+  text-decoration: underline;
+}
+
+.tour-page-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.tour-places-section {
+  margin-top: 1rem;
+}
+
+/* ფოტო-სია ცენტრში (ტურის გვერდები) */
+.tour-places-section:has(.tour-places-list--with-bg) {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tour-places-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tour-place-item {
+  background: var(--card-bg);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.tour-place-item:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.25);
+}
+
+/* Batumi / Georgia tour: place cards — 35% სიგანე, ცენტრში */
+.tour-places-list--with-bg {
+  width: 100%;
+  max-width: min(1600px, 94vw);
+  margin: 0 auto;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.tour-places-list--with-bg .tour-place-item--bg {
+  flex: 0 0 auto;
+  width: 35%;
+  min-width: 0;
+}
+
+.tour-place-item--bg {
+  position: relative;
+  height: 52vh;
+  min-height: 320px;
+  max-height: 560px;
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.tour-place-item--bg:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  border-color: rgba(255,255,255,0.35);
+}
+
+.tour-place-item--bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--place-bg) center center / cover no-repeat;
+  z-index: 0;
+  transition: transform 0.5s ease;
+}
+
+.tour-place-item--bg:hover::before {
+  transform: scale(1.04);
+}
+
+.tour-place-item--bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.15) 100%);
+  z-index: 1;
+  transition: background 0.4s ease;
+}
+
+.tour-place-item--bg .tour-place-number,
+.tour-place-item--bg > span[id^="batumi-place-"],
+.tour-place-item--bg > span[id^="georgia-place-"] {
+  position: relative;
+  z-index: 2;
+}
+
+.tour-place-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.6rem;
+  margin-right: 0.85rem;
+  background: var(--primary);
+  color: #1a1a1a;
+  font-weight: 700;
+  font-size: 1.15rem;
+  border-radius: 12px;
+  vertical-align: middle;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.tour-place-item--bg > span[id^="batumi-place-"],
+.tour-place-item--bg > span[id^="georgia-place-"] {
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  line-height: 1.3;
+}
+
+.tour-place-item--bg:hover::after {
+  background: linear-gradient(105deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.25) 100%);
+}
+
+/* Vehicle section: full-width block with card background (like reference) */
+.vehicle-section-wrap {
+  width: 100%;
+  margin-top: 3rem;
+  padding: 3rem 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vehicle-section {
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+/* ვეჰიკლები — რესპონსიული ბადე */
 .vehicle-section .cards {
-  grid-template-columns: 1fr;
   max-width: 100%;
+}
+
+@media (min-width: 900px) {
+  .vehicle-section .vehicle-cards {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .vehicle-section .vehicle-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .section-heading {
   font-size: 1.5rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.35rem;
   text-align: center;
   color: var(--text-light);
   text-shadow: 0 1px 8px rgba(0,0,0,0.4);
 }
 
+.vehicle-section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.25rem;
+}
+
+/* Vehicle cards: image on top, overlay title, details below */
+.vehicle-cards {
+  grid-template-columns: 1fr;
+  max-width: 100%;
+}
+
+/* ყველა 5 ვეჰიკლის ჩარჩო ერთნაირი: border მხოლოდ აქ, .card-ის hover აღარ ცვლის */
 .card-vehicle {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 1.25rem;
+  flex-direction: column;
+  align-items: stretch;
   text-align: left;
+  padding: 0;
+  overflow: visible;
+  border-radius: 0.75rem;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transform: none;
+  background: var(--card-bg);
+}
+.card-vehicle:hover {
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transform: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  background: var(--card-bg);
+}
+.card-vehicle:active {
+  transform: none;
+  background: var(--card-bg);
+}
+.card-vehicle.card-selected {
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 0 2px rgba(232, 168, 56, 0.2);
+}
+.vehicle-cards .card-vehicle:focus {
+  outline: none;
+}
+.vehicle-cards .card-vehicle:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
 }
 
 .card-vehicle .card-image-wrap {
-  width: 120px;
-  min-width: 120px;
-  min-height: 90px;
+  position: relative;
+  width: calc(100% + 8px);
+  margin-left: -4px;
+  height: 11rem;
+  min-height: 11rem;
   margin-bottom: 0;
   margin-right: 0;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+.card-vehicle:hover .card-image-wrap .card-vehicle-img {
+  transform: scale(1.08);
+}
+.card-vehicle .card-image-wrap .card-vehicle-img {
+  transition: transform 0.35s ease;
+  object-fit: contain;
+  max-height: 100%;
+  width: auto;
+  max-width: 100%;
 }
 
 .card-image-wrap {
@@ -262,15 +574,61 @@ select option {
 }
 
 .card-vehicle-img {
-  max-width: 100%;
-  max-height: 100px;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  will-change: transform;
 }
 
-.card-vehicle .card-image-wrap .card-vehicle-img {
-  max-height: 90px;
+/* Gradient overlay on image (from bottom, like reference) */
+.card-vehicle-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.card-vehicle-overlay-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+  z-index: 2;
+}
+
+.card-vehicle-details {
+  padding: 1rem 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.card-vehicle-passengers {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.passenger-icon {
+  width: 1rem;
+  height: 1rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f8f8f8' stroke-width='2'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E") center/contain no-repeat;
+  flex-shrink: 0;
+}
+
+.card-vehicle-details p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.35;
 }
 
 .card-vehicle h2 {
@@ -375,35 +733,48 @@ select option {
 /* ჯავშნის ღილაკი გვერდის ბოლოში */
 .reservation-actions {
   width: 100%;
-  max-width: 900px;
+  max-width: 28rem;
   margin-top: 3rem;
   margin-bottom: 2rem;
   display: flex;
   justify-content: center;
+  padding: 0 1rem;
 }
 
 .btn-reservation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
   width: auto;
-  min-width: 200px;
+  min-width: 220px;
   padding: 1rem 2rem;
   font-size: 1.15rem;
-  background: var(--primary);
-  color: #1a1a1a;
-  border: none;
+  background: #f0b840;
+  color: var(--text-light);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease;
-  box-shadow: 0 4px 16px rgba(232, 168, 56, 0.4);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(240, 184, 64, 0.4);
 }
 
 .btn-reservation:hover {
-  background: #f0b840;
+  background: #f0c050;
   transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(240, 184, 64, 0.45);
 }
 
 .btn-reservation:active {
   transform: scale(0.98);
+}
+
+.btn-reservation-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f8f8f8' stroke-width='2'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E") center/contain no-repeat;
+  flex-shrink: 0;
 }
 
 /* მოდალი */
@@ -415,6 +786,10 @@ select option {
   align-items: center;
   justify-content: center;
   padding: 1rem;
+}
+
+.view-hidden {
+  display: none !important;
 }
 
 .modal.view-hidden {
@@ -533,6 +908,56 @@ select option {
   margin-top: 1rem;
 }
 
+/* ტურის ოფცია + მის ქვეშ სია (საქართველო / ბათუმი) */
+.tour-option-with-places {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tour-places-in-modal {
+  margin-left: 1.75rem;
+  margin-top: 0.25rem;
+}
+
+.tour-places-in-modal .label-tour-places {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+
+.tour-place-select-all {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tour-place-select-all-label {
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tour-place-select-all .tour-place-checkbox {
+  flex-shrink: 0;
+}
+
+.tour-places-in-modal .modal-places-list {
+  max-height: 14rem;
+  overflow-y: auto;
+  margin-top: 0.5rem;
+}
+
+.tour-places-in-modal .tour-place-item {
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+}
+
 /* ალერტის მსგავსი ფანჯარა (დაიჯავშნა / ვერ დაიჯავშნა) */
 .reservation-alert-popup {
   position: fixed;
@@ -618,6 +1043,19 @@ select option {
     grid-template-columns: 1fr;
   }
 
+  .service-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicle-section .vehicle-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicle-section-wrap {
+    padding: 2rem 1rem;
+    margin-top: 2rem;
+  }
+
   .card {
     padding: 1.25rem;
   }
@@ -628,6 +1066,23 @@ select option {
 
   .card p {
     font-size: 0.85rem;
+  }
+
+  .tour-places-list--with-bg .tour-place-item--bg {
+    flex: 0 0 auto;
+  }
+
+  .tour-place-item--bg {
+    height: 45vh;
+    min-height: 280px;
+    max-height: 380px;
+    padding: 1.25rem 1.25rem;
+    border-radius: 16px;
+  }
+
+  .tour-place-item--bg > span[id^="batumi-place-"],
+  .tour-place-item--bg > span[id^="georgia-place-"] {
+    font-size: 1.1rem;
   }
 
   .section-heading {
@@ -749,6 +1204,12 @@ select option {
   .footer-copy p {
     font-size: 0.8rem;
   }
+
+  .vehicle-add-in-header .btn-add-vehicle {
+    min-width: 40px;
+    padding: 0.45rem 0.6rem;
+    font-size: 1.1rem;
+  }
 }
 
 /* ძალიან პატარა ტელეფონები */
@@ -837,4 +1298,154 @@ select option {
   font-size: 0.85rem;
   color: var(--text-muted);
   opacity: 0.8;
+}
+
+/* Vehicles page: add vehicle in top right */
+.vehicle-add-in-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.vehicle-add-in-header .btn-add-vehicle {
+  width: auto;
+  min-width: 44px;
+  padding: 0.5rem 0.75rem;
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+/* მოდალი მანქანის დამატების (ფოტო, ტელეფონი, პირადი ნომერი) */
+.add-vehicle-form .form-row {
+  margin-bottom: 1.25rem;
+}
+.add-vehicle-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.add-vehicle-photo-input {
+  padding: 0.5rem 0;
+  background: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+.add-vehicle-photo-input::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--primary);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vehicle-list-item--custom {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.vehicle-list-item-photo-wrap {
+  width: 260px;
+  height: 195px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.vehicle-list-item-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.vehicle-list-item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+}
+.vehicle-list-item-phone {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+.vehicle-list-item-personal {
+  display: none;
+}
+.vehicle-list-item-whatsapp {
+  font-size: 0.9rem;
+  color: #25d366;
+  margin-left: 0.35rem;
+}
+.vehicle-list-item-phone-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.vehicle-list-item-phone-line a {
+  color: #25d366;
+  text-decoration: none;
+  font-weight: 500;
+}
+.vehicle-list-item-phone-line a:hover {
+  text-decoration: underline;
+}
+
+/* Vehicles page: list */
+.vehicles-page .vehicles-page-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.vehicles-page .vehicles-page-header h1 {
+  font-size: 2rem;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+.vehicle-list-section {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.vehicle-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.vehicle-list-item {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.vehicle-list-item:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.vehicle-list-name {
+  font-size: 1.15rem;
+  color: var(--text-light);
+}
+.vehicle-list-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.vehicle-list-item--custom .vehicle-list-name {
+  color: var(--primary);
 }

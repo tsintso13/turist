@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Batumi Tour - Tourist Services</title>
+    <base href="./" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+    <nav class="top-bar">
+        <a href="index.html" class="logo" id="nav-title">Tourist Services</a>
+        <div class="top-bar-right">
+            <a href="index.html" class="nav-link" id="nav-back">← Back</a>
+            <span id="nav-guest">
+                <a href="register.html" class="nav-link" id="nav-register">Registration</a>
+                <a href="login.html" class="nav-link" id="nav-login">Login</a>
+            </span>
+            <span id="nav-auth" class="view-hidden">
+                <a href="#" class="nav-link view-hidden" id="nav-admin" title="ადმინ პანელი">ადმინი</a>
+                <a href="index.html" class="nav-link" id="nav-dashboard">Dashboard</a>
+                <a href="#" class="nav-link" id="nav-logout">Logout</a>
+            </span>
+            <select id="lang-select" class="language-selector" aria-label="Language selector">
+                <option value="en">English</option>
+                <option value="ka">ქართული</option>
+            </select>
+        </div>
+    </nav>
+    <div class="bg-image" role="img" aria-hidden="true"></div>
+    <div class="overlay"></div>
+    <main class="content">
+        <header>
+            <h1 id="batumi-tour-title">Batumi Tour</h1>
+            <p id="tour-page-subtitle" class="tour-page-subtitle">Places you can visit</p>
+        </header>
+        <section class="tour-places-section">
+            <ul class="tour-places-list tour-places-list--with-bg" aria-labelledby="tour-page-subtitle">
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/batumi-1.png')">
+                    <span id="batumi-place-1">Batumi</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/batumi-2.png')">
+                    <span id="batumi-place-2">Botanical Garden</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/batumi-3.png')">
+                    <span id="batumi-place-3">Alphabet Tower</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/batumi-4.png')">
+                    <span id="batumi-place-4">Europe Square</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/batumi-5.png')">
+                    <span id="batumi-place-5">Lighthouse</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/batumi-6.png')">
+                    <span id="batumi-place-6">Dolphinarium</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/batumi-7.png')">
+                    <span id="batumi-place-7">Batumi Beach</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/batumi-8.png')">
+                    <span id="batumi-place-8">Batumi Aquarium</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/batumi-9.png')">
+                    <span id="batumi-place-9">Mtirala National Park</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/batumi-10.png')">
+                    <span id="batumi-place-10">Gonio Fortress</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+    <script src="./script.js"></script>
+    <script>
+      (function() {
+        if (typeof initTourPage === 'function') initTourPage();
+      })();
+    </script>
+</body>
+</html>

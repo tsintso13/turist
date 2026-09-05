@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Georgia Tour - Tourist Services</title>
+    <base href="./" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+    <nav class="top-bar">
+        <a href="index.html" class="logo" id="nav-title">Tourist Services</a>
+        <div class="top-bar-right">
+            <a href="index.html" class="nav-link" id="nav-back">← Back</a>
+            <span id="nav-guest">
+                <a href="register.html" class="nav-link" id="nav-register">Registration</a>
+                <a href="login.html" class="nav-link" id="nav-login">Login</a>
+            </span>
+            <span id="nav-auth" class="view-hidden">
+                <a href="#" class="nav-link view-hidden" id="nav-admin" title="ადმინ პანელი">ადმინი</a>
+                <a href="index.html" class="nav-link" id="nav-dashboard">Dashboard</a>
+                <a href="#" class="nav-link" id="nav-logout">Logout</a>
+            </span>
+            <select id="lang-select" class="language-selector" aria-label="Language selector">
+                <option value="en">English</option>
+                <option value="ka">ქართული</option>
+            </select>
+        </div>
+    </nav>
+    <div class="bg-image" role="img" aria-hidden="true"></div>
+    <div class="overlay"></div>
+    <main class="content">
+        <header>
+            <h1 id="georgia-tour-title">Georgia Tour</h1>
+            <p id="tour-page-subtitle" class="tour-page-subtitle">Places you can visit</p>
+        </header>
+        <section class="tour-places-section">
+            <ul class="tour-places-list tour-places-list--with-bg" aria-labelledby="tour-page-subtitle">
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/georgia-1.png')">
+                    <span id="georgia-place-1">Tbilisi – Old Town & Sulfur Baths</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/georgia-2.png')">
+                    <span id="georgia-place-2">Mtskheta – Svetitskhoveli Cathedral</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/georgia-3.png')">
+                    <span id="georgia-place-3">Kazbegi – Gergeti Trinity Church</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/georgia-4.png')">
+                    <span id="georgia-place-4">Uplistsikhe Cave Town</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/georgia-5.png')">
+                    <span id="georgia-place-5">Vardzia Cave Monastery</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/georgia-6.png')">
+                    <span id="georgia-place-6">Borjomi – National Park & Mineral Water</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/georgia-7.png')">
+                    <span id="georgia-place-7">Martvili Canyon</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/georgia-8.png')">
+                    <span id="georgia-place-8">Prometheus Cave</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/georgia-9.png')">
+                    <span id="georgia-place-9">Mestia – Svaneti Towers</span>
+                </li>
+                <li class="tour-place-item tour-place-item--bg" style="--place-bg: url('assets/georgia-10.png')">
+                    <span id="georgia-place-10">Gudauri – Ski Resort & Panoramic Road</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+    <script src="./script.js"></script>
+    <script>
+      (function() {
+        if (typeof initTourPage === 'function') initTourPage();
+      })();
+    </script>
+</body>
+</html>

@@ -10,7 +10,7 @@
     },
   };
 
-  var BACKEND_URL = "http://localhost:3000";
+  var BACKEND_URL = (typeof window !== 'undefined' && window.BACKEND_URL) ? window.BACKEND_URL : 'http://localhost:3000';
 
   function getLang() {
     var sel = document.getElementById("lang-select");

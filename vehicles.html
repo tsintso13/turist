@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vehicles - Tourist Services</title>
+    <base href="./" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style>
+      body { background: #1a1a2e; color: #f8f8f8; font-family: sans-serif; margin: 0; min-height: 100vh; }
+      .content { padding: 2rem; max-width: 900px; margin: 0 auto; }
+      .view-hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <nav class="top-bar">
+        <a href="index.html" class="logo" id="nav-title">Tourist Services</a>
+        <div class="top-bar-right">
+            <a href="index.html" class="nav-link" id="nav-back">← Back</a>
+            <div class="vehicle-add-in-header">
+                <button type="button" class="btn btn-primary btn-add-vehicle" id="btn-add-vehicle" aria-label="Add vehicle">+</button>
+            </div>
+            <select id="lang-select" class="language-selector" aria-label="Language selector">
+                <option value="en">English</option>
+                <option value="ka">ქართული</option>
+            </select>
+        </div>
+    </nav>
+    <div class="bg-image" role="img" aria-hidden="true"></div>
+    <div class="overlay"></div>
+    <main class="content vehicles-page">
+        <header class="vehicles-page-header">
+            <h1 id="vehicles-page-title">Vehicles</h1>
+        </header>
+        <section class="vehicle-list-section">
+            <ul id="vehicle-list" class="vehicle-list" aria-label="List of vehicles">
+                <!-- Default vehicles filled by JS; custom ones appended from localStorage -->
+            </ul>
+        </section>
+    </main>
+
+    <!-- მოდალი: მანქანის დამატება (ფოტო, ტელეფონი, პირადი ნომერი) -->
+    <div id="add-vehicle-modal" class="modal view-hidden" role="dialog" aria-labelledby="add-vehicle-modal-title" aria-modal="true">
+        <div class="modal-backdrop add-vehicle-modal-backdrop"></div>
+        <div class="modal-content add-vehicle-modal-content">
+            <h2 id="add-vehicle-modal-title" class="modal-title">Add vehicle</h2>
+            <form id="add-vehicle-form" class="add-vehicle-form">
+                <div class="form-row">
+                    <label id="add-vehicle-label-photo" for="add-vehicle-photo">Vehicle photo</label>
+                    <input type="file" id="add-vehicle-photo" name="photo" accept="image/*" class="form-input add-vehicle-photo-input" aria-labelledby="add-vehicle-label-photo" />
+                </div>
+                <div class="form-row">
+                    <label id="add-vehicle-label-phone" for="add-vehicle-phone">Phone number</label>
+                    <input type="tel" id="add-vehicle-phone" name="phone" class="form-input" placeholder="555123456" maxlength="20" required aria-labelledby="add-vehicle-label-phone" />
+                </div>
+                <div class="form-row">
+                    <label id="add-vehicle-label-personal" for="add-vehicle-personal">Personal number (ID)</label>
+                    <input type="text" id="add-vehicle-personal" name="personal" class="form-input" placeholder="11 digits" maxlength="11" pattern="[0-9]{11}" required aria-labelledby="add-vehicle-label-personal" />
+                </div>
+                <button type="submit" class="btn btn-primary" id="add-vehicle-submit">
+                    <span id="add-vehicle-btn-submit">Add</span>
+                </button>
+            </form>
+            <button type="button" class="modal-close add-vehicle-modal-close" aria-label="Close">&times;</button>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="vehicles.js"></script>
+</body>
+</html>

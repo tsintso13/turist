@@ -1,5 +1,5 @@
 // Language toggle script
-var BACKEND_URL = 'http://localhost:3000';
+var BACKEND_URL = (typeof window !== 'undefined' && window.BACKEND_URL) ? window.BACKEND_URL : 'http://localhost:3000';
 
 const translations = {
   en: {
@@ -10,9 +10,9 @@ const translations = {
     "airport-title": "Airport Pickup",
     "airport-desc": "We will meet you at the airport and take you to your destination.",
     "batumi-title": "Batumi Tour",
-    "batumi-desc": "Explore the Black Sea coast, modern architecture and vibrant nightlife.",
-    "georgia-title": "Georgia Tour",
-    "georgia-desc": "Discover historic sites, mountain villages and delicious cuisine.",
+    "batumi-desc": "Explore the Pearl of the Black Sea",
+    "georgia-title": "Georgian Tour",
+    "georgia-desc": "Discover the beauty of Georgia",
     "register-heading": "Registration",
     "register-desc": "Fill in the form to create an account.",
     "label-name": "Name and surname",
@@ -35,19 +35,29 @@ const translations = {
     "btn-login": "Login",
     "dashboard-title": "Dashboard",
     "dashboard-welcome": "Welcome. You are logged in.",
+    "nav-admin": "Admin Dashboard",
+    "nav-admin-text": "Admin Dashboard",
     "nav-dashboard": "Dashboard",
     "nav-logout": "Logout",
+    "nav-logout-text": "Logout",
+    "main-subtitle": "Select your preferred service",
+    "vehicle-section-subtitle": "Select the perfect vehicle for your journey",
+    "vehicle-jeep-title": "Jeep",
+    "vehicle-van-title": "Van",
+    "vehicle-bus-title": "Mini-Bus",
+    "vehicle-camry-title": "Sedan",
+    "vehicle-vclass-title": "Mini-Van",
+    "vehicle-jeep-passengers": "4 passengers",
+    "vehicle-bus-passengers": "15 passengers",
+    "vehicle-camry-passengers": "3 passengers",
+    "vehicle-vclass-passengers": "6 passengers",
     "vehicle-section-title": "Choose your vehicle",
-    "vehicle-jeep-title": "Batumi 50$",
-    "vehicle-jeep-desc": "jeep SUV for small groups and adventure tours.",
-    "vehicle-van-title": "Tbilisi 120$",
-    "vehicle-van-desc": "Comfortable van for group transfers and city tours.",
-    "vehicle-bus-title": "Georgia 700$",
-    "vehicle-bus-desc": "Mini-bus for larger groups and long-distance tours.",
-    "vehicle-camry-title": "Kutaisi 80$",
-    "vehicle-camry-desc": "Comfortable sedan for city transfers and small groups.",
-    "vehicle-vclass-title": "Kazbegi 200$",
-    "vehicle-vclass-desc": "mini-van for comfortable group transfers and tours.",
+    "vehicle-jeep-desc": "Perfect for mountain adventures",
+    "vehicle-van-passengers": "8 passengers",
+    "vehicle-van-desc": "Comfortable group travel",
+    "vehicle-bus-desc": "Ideal for larger groups",
+    "vehicle-camry-desc": "Luxury & comfort",
+    "vehicle-vclass-desc": "Family friendly option",
     "btn-reservation-text": "Reservation",
     "reservation-modal-title": "Reservation",
     "label-tour-destination": "Where do you want to go?",
@@ -75,6 +85,39 @@ const translations = {
     "footer-copy": "© 2026 Company Name",
     "reservation-alert-booked": "Booked",
     "reservation-alert-failed": "Booking failed",
+    "nav-back": "← Back",
+    "tour-back-link": "← Back to main",
+    "tour-page-subtitle": "Places you can visit",
+    "batumi-tour-title": "Batumi Tour",
+    "georgia-tour-title": "Georgia Tour",
+    "batumi-place-1": "Batumi",
+    "batumi-place-2": "Botanical Garden",
+    "batumi-place-3": "Alphabet Tower",
+    "batumi-place-4": "Europe Square",
+    "batumi-place-5": "Lighthouse",
+    "batumi-place-6": "Dolphinarium",
+    "batumi-place-7": "Batumi Beach",
+    "batumi-place-8": "Batumi Aquarium",
+    "batumi-place-9": "Mtirala National Park",
+    "batumi-place-10": "Gonio Fortress",
+    "georgia-place-1": "Tbilisi – Old Town & Sulfur Baths",
+    "georgia-place-2": "Mtskheta – Svetitskhoveli Cathedral",
+    "georgia-place-3": "Kazbegi – Gergeti Trinity Church",
+    "georgia-place-4": "Uplistsikhe Cave Town",
+    "georgia-place-5": "Vardzia Cave Monastery",
+    "georgia-place-6": "Borjomi – National Park & Mineral Water",
+    "georgia-place-7": "Martvili Canyon",
+    "georgia-place-8": "Prometheus Cave",
+    "georgia-place-9": "Mestia – Svaneti Towers",
+    "georgia-place-10": "Gudauri – Ski Resort & Panoramic Road",
+    "label-georgia-select-all": "Select all",
+    "label-batumi-select-all": "Select all",
+    "vehicles-page-title": "Vehicles",
+    "add-vehicle-modal-title": "Add vehicle",
+    "add-vehicle-label-photo": "Vehicle photo",
+    "add-vehicle-label-phone": "Phone number",
+    "add-vehicle-label-personal": "Personal number (ID)",
+    "add-vehicle-btn-submit": "Add",
   },
   ka: {
     title: "ტურისტული სერვისები",
@@ -84,9 +127,9 @@ const translations = {
     "airport-title": "აეროპორტში დახვედრა",
     "airport-desc": "ჩვენ გხვდებით აეროპორტში და გადაყავთ თქვენს ადგილსამყოფელზე.",
     "batumi-title": "ბათუმის ტურისტული მოგზაურობა",
-    "batumi-desc": "აღმოაჩინეთ შავი ზღვის სანაპირო, თანამედროვე არქიტექტურა და ცოცხალი ღამის ცხოვრება.",
-    "georgia-title": "საქართველოს ტურისტული მოგზაურობა",
-    "georgia-desc": "აღმოაჩინეთ ისტორიული ადგილები, მთის სოფლები და გემრიელი სამზარეულო.",
+    "batumi-desc": "გაეცანით შავი ზღვის მარგალიტს",
+    "georgia-title": "საქართველოს ტური",
+    "georgia-desc": "აღმოაჩინეთ საქართველოს მშვენიერება",
     "register-heading": "რეგისტრაცია",
     "register-desc": "შეავსეთ ფორმა ანგარიშის შესაქმნელად.",
     "label-name": "სახელი და გვარი",
@@ -109,19 +152,29 @@ const translations = {
     "btn-login": "შესვლა",
     "dashboard-title": "პანელი",
     "dashboard-welcome": "მოგესალმებით. თქვენ შეხვედით ანგარიშში.",
+    "nav-admin": "ადმინ პანელი",
+    "nav-admin-text": "ადმინ პანელი",
     "nav-dashboard": "პანელი",
     "nav-logout": "გასვლა",
+    "nav-logout-text": "გასვლა",
+    "main-subtitle": "აირჩიეთ სასურველი სერვისი",
+    "vehicle-section-subtitle": "აირჩიეთ იდეალური მანქანა თქვენი მოგზაურობისთვის",
+    "vehicle-jeep-title": "ჯიპი",
+    "vehicle-van-title": "ვანი",
+    "vehicle-bus-title": "მინი-ავტობუსი",
+    "vehicle-camry-title": "სედანი",
+    "vehicle-vclass-title": "მინი-ვანი",
+    "vehicle-jeep-passengers": "4 მგზავრი",
+    "vehicle-bus-passengers": "15 მგზავრი",
+    "vehicle-camry-passengers": "3 მგზავრი",
+    "vehicle-vclass-passengers": "6 მგზავრი",
     "vehicle-section-title": "აირჩიეთ მანქანა",
-    "vehicle-jeep-title": "ბათუმი 50$",
-    "vehicle-jeep-desc": "ჯიპი SUV მცირე ჯგუფებისა და სათავგადასავლო ტურებისთვის.",
-    "vehicle-van-title": "თბილისი 120$",
-    "vehicle-van-desc": "კომფორტული ვანი ჯგუფური გადაყვანისა და ქალაქის ტურებისთვის.",
-    "vehicle-bus-title": "საქართველო 700$",
-    "vehicle-bus-desc": "მინი-ავტობუსი დიდი ჯგუფებისა და შორ მანძილის ტურებისთვის.",
-    "vehicle-camry-title": "ქუთაისი 80$",
-    "vehicle-camry-desc": "კომფორტული სედანი ქალაქის გადაყვანისა და მცირე ჯგუფებისთვის.",
-    "vehicle-vclass-title": "ყაზბეგი 200$",
-    "vehicle-vclass-desc": "მინივენი მიკროავტობუსი ჯგუფური გადაყვანისა და ტურებისთვის.",
+    "vehicle-jeep-desc": "იდეალური მთის სათავგადასავლოდ",
+    "vehicle-van-passengers": "8 მგზავრი",
+    "vehicle-van-desc": "კომფორტული ჯგუფური მოგზაურობა",
+    "vehicle-bus-desc": "იდეალური დიდი ჯგუფებისთვის",
+    "vehicle-camry-desc": "ფუფუნება და კომფორტი",
+    "vehicle-vclass-desc": "ოჯახური ვარიანტი",
     "btn-reservation-text": "ჯავშანი",
     "reservation-modal-title": "ჯავშანი",
     "label-tour-destination": "სად გსურთ ტური?",
@@ -149,6 +202,39 @@ const translations = {
     "footer-copy": "© 2026 Company Name",
     "reservation-alert-booked": "დაიჯავშნა",
     "reservation-alert-failed": "ვერ დაიჯავშნა",
+    "nav-back": "← უკან",
+    "tour-back-link": "← მთავარზე",
+    "tour-page-subtitle": "ადგილები სადაც წასვლა შეიძლება",
+    "batumi-tour-title": "ბათუმის ტური",
+    "georgia-tour-title": "საქართველოს ტური",
+    "batumi-place-1": "ბათუმი",
+    "batumi-place-2": "ბოტანიკური ბაღი",
+    "batumi-place-3": "ანბანის კოშკი",
+    "batumi-place-4": "ევროპის მოედანი",
+    "batumi-place-5": "შუქურა",
+    "batumi-place-6": "დელფინარიუმი",
+    "batumi-place-7": "ბათუმი პლაჟი",
+    "batumi-place-8": "ბათუმის აკვარიუმი",
+    "batumi-place-9": "მტირაალას ევორნული პარკი",
+    "batumi-place-10": "გონიოს ციხე",
+    "georgia-place-1": "თბილისი – ძველი ქალაქი და გოგირდის აბანოები",
+    "georgia-place-2": "მცხეთა – სვეტიცხოვლის საკათედრო ტაძარი",
+    "georgia-place-3": "ყაზბეგი – გერგეტის სამების ეკლესია",
+    "georgia-place-4": "უფლისციხის მღვიმე-ქალაქი",
+    "georgia-place-5": "ვარძიის მღვიმე-მონასტერი",
+    "georgia-place-6": "ბორჯომი – ეროვნული პარკი და მინერალური წყალი",
+    "georgia-place-7": "მარტვილის კანიონი",
+    "georgia-place-8": "პრომეთეს მღვიმე",
+    "georgia-place-9": "მესტია – სვანური კოშკები",
+    "georgia-place-10": "გუდაური – სათხილამურო კურორტი და პანორამული გზა",
+    "label-georgia-select-all": "ყველას მონიშვნა",
+    "label-batumi-select-all": "ყველას მონიშვნა",
+    "vehicles-page-title": "მანქანები",
+    "add-vehicle-modal-title": "მანქანის დამატება",
+    "add-vehicle-label-photo": "მანქანის ფოტო",
+    "add-vehicle-label-phone": "ტელეფონის ნომერი",
+    "add-vehicle-label-personal": "პირადი ნომერი",
+    "add-vehicle-btn-submit": "დამატება",
   },
 };
 
@@ -198,6 +284,22 @@ function setLanguage(lang) {
       el.textContent = translations[lang][key];
     }
   });
+  // მოდალში ტურის ადგილების ტექსტები (modal-georgia-place-N -> georgia-place-N)
+  var i;
+  for (i = 1; i <= 10; i++) {
+    var gel = document.getElementById('modal-georgia-place-' + i);
+    if (gel && translations[lang]['georgia-place-' + i]) gel.textContent = translations[lang]['georgia-place-' + i];
+    var bel = document.getElementById('modal-batumi-place-' + i);
+    if (bel && translations[lang]['batumi-place-' + i]) bel.textContent = translations[lang]['batumi-place-' + i];
+  }
+  var labelGeorgia = document.getElementById('label-tour-places-georgia');
+  var labelBatumi = document.getElementById('label-tour-places-batumi');
+  if (labelGeorgia && translations[lang]['tour-page-subtitle']) labelGeorgia.textContent = translations[lang]['tour-page-subtitle'];
+  if (labelBatumi && translations[lang]['tour-page-subtitle']) labelBatumi.textContent = translations[lang]['tour-page-subtitle'];
+  var labelGeorgiaSelectAll = document.getElementById('label-georgia-select-all');
+  var labelBatumiSelectAll = document.getElementById('label-batumi-select-all');
+  if (labelGeorgiaSelectAll && translations[lang]['label-georgia-select-all']) labelGeorgiaSelectAll.textContent = translations[lang]['label-georgia-select-all'];
+  if (labelBatumiSelectAll && translations[lang]['label-batumi-select-all']) labelBatumiSelectAll.textContent = translations[lang]['label-batumi-select-all'];
   // ჯავშნის მოდალში ვეჰიკლის ფასები არჩეული მიმართულების მიხედვით
   var destRadio = document.querySelector('input[name="tour_destination"]:checked');
   if (destRadio) updateReservationVehicleOptions(destRadio.value, lang);
@@ -240,19 +342,38 @@ function showView() {
   const dashboardView = document.getElementById('dashboard-view');
   const navGuest = document.getElementById('nav-guest');
   const navAuth = document.getElementById('nav-auth');
-  if (!dashboardView) return;
   const loggedIn = isLoggedIn();
-  // ტურები და მანქანები ყოველთვის ჩანს; იცვლება მხოლოდ ნავი
-  dashboardView.classList.remove('view-hidden');
-  initVehicleSelection();
+  if (dashboardView) {
+    dashboardView.classList.remove('view-hidden');
+    initVehicleSelection();
+  }
   if (loggedIn) {
     if (navGuest) navGuest.classList.add('view-hidden');
     if (navAuth) navAuth.classList.remove('view-hidden');
+    var adminLink = document.getElementById('nav-admin');
+    if (adminLink) {
+      try {
+        var user = JSON.parse(localStorage.getItem('tourist_current_user') || '{}');
+        var backendUrl = (typeof window.BACKEND_URL !== 'undefined' ? window.BACKEND_URL : 'http://localhost:3000');
+        if (user && user.isAdmin) {
+          adminLink.classList.remove('view-hidden');
+          adminLink.href = backendUrl + '/admin.html';
+        } else {
+          adminLink.classList.add('view-hidden');
+        }
+      } catch (e) {
+        adminLink.classList.add('view-hidden');
+      }
+    }
     initLogout();
   } else {
     if (navGuest) navGuest.classList.remove('view-hidden');
     if (navAuth) navAuth.classList.add('view-hidden');
   }
+}
+
+function initTourPage() {
+  showView();
 }
 
 function initLogout() {
@@ -268,13 +389,9 @@ function initLogout() {
 
 function initVehicleSelection() {
   const vehicleCards = document.querySelectorAll('.card-vehicle');
-  const savedVehicle = localStorage.getItem('tourist_selected_vehicle');
   vehicleCards.forEach(function (card) {
     const key = card.getAttribute('data-vehicle');
-    if (savedVehicle === key) card.classList.add('card-selected');
     card.addEventListener('click', function () {
-      vehicleCards.forEach(function (c) { c.classList.remove('card-selected'); });
-      card.classList.add('card-selected');
       localStorage.setItem('tourist_selected_vehicle', key);
     });
   });
@@ -330,6 +447,7 @@ function initReservationModal() {
     var dest = destRadio ? destRadio.value : 'airport';
     var lang = document.getElementById('lang-select') ? document.getElementById('lang-select').value : 'en';
     updateReservationVehicleOptions(dest, lang);
+    updateTourPlacesVisibility(dest);
     var saved = localStorage.getItem('tourist_selected_vehicle');
     if (saved && vehicleSelect && vehicleKeys.indexOf(saved) !== -1) vehicleSelect.value = saved;
     var dateInput = document.getElementById('reservation-date');
@@ -340,12 +458,65 @@ function initReservationModal() {
     document.body.style.overflow = 'hidden';
   }
 
+  function updateTourPlacesVisibility(destination) {
+    var georgiaBlock = document.getElementById('reservation-tour-places-georgia');
+    var batumiBlock = document.getElementById('reservation-tour-places-batumi');
+    // მხოლოდ საქართველოს ტურისას იხსნება ადგილების სია; ბათუმი და აეროპორტი — სია არ იხსნება
+    if (georgiaBlock) {
+      if (destination === 'georgia') {
+        georgiaBlock.classList.remove('view-hidden');
+        georgiaBlock.setAttribute('aria-hidden', 'false');
+      } else {
+        georgiaBlock.classList.add('view-hidden');
+        georgiaBlock.setAttribute('aria-hidden', 'true');
+      }
+    }
+    if (batumiBlock) {
+      batumiBlock.classList.add('view-hidden');
+      batumiBlock.setAttribute('aria-hidden', 'true');
+    }
+  }
+
   var tourDestinationRadios = form.querySelectorAll('input[name="tour_destination"]');
   tourDestinationRadios.forEach(function (radio) {
     radio.addEventListener('change', function () {
-      updateReservationVehicleOptions(radio.value, document.getElementById('lang-select') ? document.getElementById('lang-select').value : 'en');
+      var dest = radio.value;
+      updateReservationVehicleOptions(dest, document.getElementById('lang-select') ? document.getElementById('lang-select').value : 'en');
+      updateTourPlacesVisibility(dest);
     });
   });
+
+  function updateSelectAllState(blockId, selectAllId, itemSelector) {
+    var block = document.getElementById(blockId);
+    var selectAll = document.getElementById(selectAllId);
+    if (!block || !selectAll) return;
+    var checkboxes = block.querySelectorAll(itemSelector);
+    var checked = 0;
+    checkboxes.forEach(function (cb) { if (cb.checked) checked++; });
+    selectAll.checked = checked === checkboxes.length;
+    selectAll.indeterminate = checked > 0 && checked < checkboxes.length;
+  }
+
+  function initSelectAll(blockId, selectAllId, itemName) {
+    var block = document.getElementById(blockId);
+    var selectAll = document.getElementById(selectAllId);
+    if (!block || !selectAll) return;
+    var itemSelector = 'input[name="' + itemName + '"]';
+    var checkboxes = block.querySelectorAll(itemSelector);
+    selectAll.addEventListener('change', function () {
+      var checked = selectAll.checked;
+      checkboxes.forEach(function (cb) { cb.checked = checked; });
+      selectAll.indeterminate = false;
+    });
+    checkboxes.forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        updateSelectAllState(blockId, selectAllId, itemSelector);
+      });
+    });
+  }
+
+  initSelectAll('reservation-tour-places-georgia', 'georgia-select-all', 'georgia_places[]');
+  initSelectAll('reservation-tour-places-batumi', 'batumi-select-all', 'batumi_places[]');
 
   function closeModal() {
     modal.classList.add('view-hidden');
